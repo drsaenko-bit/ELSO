@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ВА-ЭКМО Поддержка Решений</title>
+<style>
+:root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+    
+    /* Semantic Color Tokens (Dark Mode) */
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    /* Common style patterns - updated for dark mode */
+    --focus-ring: 0 0 0 3px var(--color-focus-ring);
+    --focus-outline: 2px solid var(--color-primary);
+    --status-bg-opacity: 0.15;
+    --status-border-opacity: 0.25;
+    --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* Data attribute for manual theme switching */
+[data-color-scheme="dark"] {
+  /* RGB versions for opacity control (dark mode) */
+  --color-gray-400-rgb: 119, 124, 124;
+  --color-teal-300-rgb: 50, 184, 198;
+  --color-gray-300-rgb: 167, 169, 169;
+  --color-gray-200-rgb: 245, 245, 245;
+
+  /* Colorful background palette - Dark Mode */
+  --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+  --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+  --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+  --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+  --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+  --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+  --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+  --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+  
+  /* Semantic Color Tokens (Dark Mode) */
+  --color-background: var(--color-charcoal-700);
+  --color-surface: var(--color-charcoal-800);
+  --color-text: var(--color-gray-200);
+  --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+  --color-primary: var(--color-teal-300);
+  --color-primary-hover: var(--color-teal-400);
+  --color-primary-active: var(--color-teal-800);
+  --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+  --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-error: var(--color-red-400);
+  --color-success: var(--color-teal-300);
+  --color-warning: var(--color-orange-400);
+  --color-info: var(--color-gray-300);
+  --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+  --color-btn-primary-text: var(--color-slate-900);
+  --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+  --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+  /* Common style patterns - updated for dark mode */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for dark mode */
+  --color-success-rgb: var(--color-teal-300-rgb);
+  --color-error-rgb: var(--color-red-400-rgb);
+  --color-warning-rgb: var(--color-orange-400-rgb);
+  --color-info-rgb: var(--color-gray-300-rgb);
+}
+
+[data-color-scheme="light"] {
+  /* RGB versions for opacity control (light mode) */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+  /* RGB versions for light mode */
+  --color-success-rgb: var(--color-teal-500-rgb);
+  --color-error-rgb: var(--color-red-500-rgb);
+  --color-warning-rgb: var(--color-orange-500-rgb);
+  --color-info-rgb: var(--color-slate-500-rgb);
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+code,
+pre {
+  font-family: var(--font-family-mono);
+  font-size: calc(var(--font-size-base) * 0.95);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
+code {
+  padding: var(--space-1) var(--space-4);
+}
+
+pre {
+  padding: var(--space-16);
+  margin: var(--space-16) 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background: var(--color-secondary);
+}
+
+.btn--sm {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn--lg {
+  padding: var(--space-10) var(--space-20);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+textarea.form-control {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+}
+
+select.form-control {
+  padding: var(--space-8) var(--space-12);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+/* Add a dark mode specific caret */
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+/* Also handle data-color-scheme */
+[data-color-scheme="dark"] select.form-control {
+  background-image: var(--select-caret-dark);
+}
+
+[data-color-scheme="light"] select.form-control {
+  background-image: var(--select-caret-light);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-16);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Status indicators - simplified with CSS variables */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(
+    var(--color-success-rgb, 33, 128, 141),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-success);
+  border: 1px solid
+    rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(
+    var(--color-error-rgb, 192, 21, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-error);
+  border: 1px solid
+    rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+}
+
+.status--warning {
+  background-color: rgba(
+    var(--color-warning-rgb, 168, 75, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-warning);
+  border: 1px solid
+    rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+}
+
+.status--info {
+  background-color: rgba(
+    var(--color-info-rgb, 98, 108, 113),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-info);
+  border: 1px solid
+    rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+
+.m-0 {
+  margin: 0;
+}
+.mt-8 {
+  margin-top: var(--space-8);
+}
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+.mx-8 {
+  margin-left: var(--space-8);
+  margin-right: var(--space-8);
+}
+.my-8 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.p-0 {
+  padding: 0;
+}
+.py-8 {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.px-8 {
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+.py-16 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.px-16 {
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+.block {
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* Dark mode specifics */
+[data-color-scheme="dark"] .btn--outline {
+  border: 1px solid var(--color-border-secondary);
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+/* END PERPLEXITY DESIGN SYSTEM */
+/* Custom styles for VA-ECMO Decision Support App */
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  padding: var(--space-16);
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-bottom: var(--space-32);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-16);
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width var(--duration-normal) var(--ease-standard);
+  border-radius: var(--radius-full);
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.step.active {
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.step.completed {
+  background-color: var(--color-success);
+  color: var(--color-btn-primary-text);
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+}
+
+.app-header h1 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-3xl);
+}
+
+.header-info {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Stages */
+.stage {
+  margin-bottom: var(--space-32);
+}
+
+.stage.hidden {
+  display: none;
+}
+
+.stage-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.stage h2 {
+  color: var(--color-text);
+  margin-bottom: var(--space-32);
+  text-align: center;
+  font-size: var(--font-size-3xl);
+}
+
+/* Cards */
+.card {
+  margin-bottom: var(--space-24);
+}
+
+.card__header h3 {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+}
+
+.contraindication-absolute {
+  background-color: var(--color-bg-4);
+  border-color: rgba(var(--color-error-rgb), 0.3);
+}
+
+.contraindication-relative {
+  background-color: var(--color-bg-2);
+  border-color: rgba(var(--color-warning-rgb), 0.3);
+}
+
+/* Form Elements */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+  font-size: var(--font-size-md);
+}
+
+.checkbox-label:hover {
+  background-color: var(--color-secondary);
+}
+
+.checkbox-label input[type="checkbox"] {
+  display: none;
+}
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-right: var(--space-12);
+  position: relative;
+  transition: all var(--duration-fast) var(--ease-standard);
+  flex-shrink: 0;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-btn-primary-text);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+}
+
+/* LV Unloading Warning */
+.lv-unloading-warning {
+  margin-top: var(--space-20);
+  padding: var(--space-16);
+  background-color: var(--color-bg-2);
+  border: 2px solid rgba(var(--color-warning-rgb), 0.5);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.lv-unloading-warning.hidden {
+  display: none;
+}
+
+.warning-icon {
+  font-size: var(--font-size-2xl);
+  flex-shrink: 0;
+  margin-top: var(--space-2);
+}
+
+.warning-content {
+  flex: 1;
+}
+
+.warning-content h4 {
+  color: var(--color-warning);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+}
+
+.warning-content p {
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--line-height-normal);
+}
+
+/* Diagnostic Input Groups */
+.diagnostic-input-group {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-12);
+  background-color: var(--color-bg-1);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border-inner);
+}
+
+.diagnostic-input-group .checkbox-label {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.diagnostic-label-container {
+  flex: 1;
+}
+
+.diagnostic-label {
+  display: block;
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-medium);
+}
+
+.diagnostic-tooltip {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  line-height: var(--line-height-tight);
+}
+
+.diagnostic-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 140px;
+}
+
+.diagnostic-number-input {
+  width: 100px;
+  padding: var(--space-6) var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+.diagnostic-unit {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+/* Shock Criteria Summary */
+.shock-criteria-summary {
+  margin-top: var(--space-20);
+  padding: var(--space-16);
+  background-color: var(--color-bg-1);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-card-border-inner);
+}
+
+.criteria-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-12);
+  font-size: var(--font-size-lg);
+}
+
+.criteria-text {
+  color: var(--color-text-secondary);
+}
+
+.criteria-number {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin: 0 var(--space-8);
+}
+
+.criteria-total {
+  color: var(--color-text-secondary);
+}
+
+.shock-severity {
+  text-align: center;
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-md);
+}
+
+.shock-severity.mild {
+  background-color: var(--color-bg-3);
+  color: var(--color-success);
+  border: 1px solid rgba(var(--color-success-rgb), 0.3);
+}
+
+.shock-severity.severe {
+  background-color: var(--color-bg-2);
+  color: var(--color-warning);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.3);
+}
+
+.shock-severity.critical {
+  background-color: var(--color-bg-4);
+  color: var(--color-error);
+  border: 1px solid rgba(var(--color-error-rgb), 0.3);
+}
+
+/* SCAI Cards */
+.scai-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+}
+
+.scai-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  text-align: center;
+}
+
+.scai-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.scai-card.selected {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.scai-header {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-12);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+}
+
+.scai-card h4 {
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-lg);
+}
+
+.scai-card p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* Score Inputs */
+.score-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.score-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.score-input-group label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.score-result {
+  background-color: var(--color-bg-1);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border-inner);
+}
+
+.score-result h4 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+}
+
+.score-result p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Assessment Results */
+.assessment-result {
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  text-align: center;
+}
+
+.assessment-result.favorable {
+  background-color: var(--color-bg-3);
+  border: 1px solid rgba(var(--color-success-rgb), 0.3);
+  color: var(--color-success);
+}
+
+.assessment-result.unfavorable {
+  background-color: var(--color-bg-4);
+  border: 1px solid rgba(var(--color-error-rgb), 0.3);
+  color: var(--color-error);
+}
+
+.assessment-result.conditional {
+  background-color: var(--color-bg-2);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.3);
+  color: var(--color-warning);
+}
+
+/* Time Analysis */
+.time-indicator {
+  display: inline-block;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-bold);
+  margin-right: var(--space-8);
+}
+
+.time-indicator.favorable {
+  background-color: var(--color-bg-3);
+  color: var(--color-success);
+}
+
+.time-indicator.warning {
+  background-color: var(--color-bg-2);
+  color: var(--color-warning);
+}
+
+.time-indicator.critical {
+  background-color: var(--color-bg-4);
+  color: var(--color-error);
+}
+
+/* Decision Actions */
+.decision-actions {
+  margin-top: var(--space-24);
+  text-align: center;
+}
+
+/* Navigation */
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-32);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Protocol */
+.protocol-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-32);
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.protocol-actions {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.protocol-content {
+  background-color: var(--color-surface);
+  padding: var(--space-32);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.protocol-title {
+  text-align: center;
+  margin-bottom: var(--space-32);
+  color: var(--color-primary);
+}
+
+.protocol-section {
+  margin-bottom: var(--space-24);
+}
+
+.protocol-section h3 {
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+.protocol-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-16) 0;
+}
+
+.protocol-table th,
+.protocol-table td {
+  padding: var(--space-12);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.protocol-table th {
+  background-color: var(--color-secondary);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.final-recommendation {
+  background-color: var(--color-bg-1);
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-primary);
+  margin: var(--space-24) 0;
+}
+
+.final-recommendation h4 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-12);
+}
+
+/* Auto-save indicator */
+.autosave-indicator {
+  position: fixed;
+  bottom: var(--space-16);
+  right: var(--space-16);
+  background-color: var(--color-success);
+  color: var(--color-btn-primary-text);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.autosave-indicator.show {
+  opacity: 1;
+}
+
+/* BSA and Flow Display */
+.bsa-flow-display {
+  margin-top: var(--space-24);
+  padding: var(--space-20);
+  background-color: var(--color-bg-1);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border-inner);
+}
+
+.bsa-flow-display .data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+}
+
+.bsa-flow-display .data-item {
+  text-align: center;
+  padding: var(--space-12);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border);
+}
+
+.bsa-flow-display .data-item h4 {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+}
+
+.bsa-flow-display .data-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.bsa-flow-display small {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Cannula recommendation display */
+.cannula-recommendations {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  background-color: var(--color-bg-3);
+  border-radius: var(--radius-base);
+  border: 1px solid rgba(var(--color-success-rgb), 0.3);
+}
+
+.cannula-recommendations h4 {
+  color: var(--color-success);
+  margin-bottom: var(--space-12);
+  font-size: var(--font-size-lg);
+}
+
+.cannula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+}
+
+.cannula-item {
+  text-align: center;
+  padding: var(--space-12);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border);
+}
+
+.cannula-item h5 {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.cannula-size {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.cannula-note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .app-container {
+    padding: 0;
+  }
+  
+  .protocol-content {
+    box-shadow: none;
+    border: none;
+    padding: var(--space-16);
+  }
+  
+  .protocol-section {
+    break-inside: avoid;
+  }
+  
+  .card {
+    break-inside: avoid;
+  }
+  
+  .bsa-flow-display {
+    break-inside: avoid;
+  }
+
+  .shock-criteria-summary {
+    break-inside: avoid;
+  }
+
+  .diagnostic-input-group {
+    break-inside: avoid;
+  }
+  
+  .lv-unloading-warning {
+    break-inside: avoid;
+  }
+
+  .cannula-recommendations {
+    break-inside: avoid;
+  }
+}
+
+/* Error states */
+.error-message {
+  background-color: var(--color-bg-4);
+  color: var(--color-error);
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  border: 1px solid rgba(var(--color-error-rgb), 0.3);
+  margin-top: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+.error-message.hidden {
+  display: none;
+}
+
+.form-control.error {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px rgba(var(--color-error-rgb), 0.2);
+}
+
+/* Success states */
+.success-message {
+  background-color: var(--color-bg-3);
+  color: var(--color-success);
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  border: 1px solid rgba(var(--color-success-rgb), 0.3);
+  margin-top: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+/* Risk indicators */
+.risk-low {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+}
+
+.risk-medium {
+  color: var(--color-warning);
+  font-weight: var(--font-weight-bold);
+}
+
+.risk-high {
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Data visualization elements */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-16);
+}
+
+.data-item {
+  background-color: var(--color-surface);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-card-border);
+}
+
+.data-item h4 {
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.data-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+/* Improved form styling */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+}
+
+.form-section {
+  background-color: var(--color-bg-1);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-16);
+}
+
+.form-section h4 {
+  color: var(--color-text);
+  margin-bottom: var(--space-12);
+  font-size: var(--font-size-lg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    padding: var(--space-8);
+  }
+  
+  .app-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .scai-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .protocol-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .protocol-actions {
+    justify-content: center;
+  }
+  
+  .navigation {
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+  
+  .navigation .btn {
+    width: 100%;
+  }
+  
+  .protocol-content {
+    padding: var(--space-16);
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bsa-flow-display .data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnostic-input-group {
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .diagnostic-input {
+    justify-content: center;
+    min-width: auto;
+  }
+
+  .lv-unloading-warning {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cannula-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-steps {
+    justify-content: center;
+    gap: var(--space-8);
+  }
+  
+  .step {
+    width: 30px;
+    height: 30px;
+    font-size: var(--font-size-sm);
+  }
+  
+  .protocol-actions {
+    flex-direction: column;
+  }
+  
+  .protocol-actions .btn {
+    width: 100%;
+  }
+
+  .bsa-flow-display .data-value {
+    font-size: var(--font-size-xl);
+  }
+
+  .criteria-number {
+    font-size: var(--font-size-xl);
+  }
+
+  .diagnostic-number-input {
+    width: 80px;
+  }
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+</style>
+<link href="data:application/json;base64,eyJuYW1lIjoi0JLQkC3Ql9Ca0JzQniDQn9C+0LTQtNC10YDQttC60LAg0KDQtdGI0LXQvdC40LkiLCJzaG9ydF9uYW1lIjoi0JLQkC3Ql9Ca0JzQniIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZmZmZmZmIiwidGhlbWVfY29sb3IiOiIjMjE4MzhmIn0=" rel="manifest"/>
+<meta content="#21838f" name="theme-color"/>
+<link href="icon.png" rel="icon" type="image/png"/><link href="icon.png" rel="apple-touch-icon" type="image/png"/></head>
+<body>
+<div class="app-container">
+<!-- Progress Bar -->
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="progress-steps">
+<div class="step active" data-step="1">1</div>
+<div class="step" data-step="2">2</div>
+<div class="step" data-step="3">3</div>
+<div class="step" data-step="4">4</div>
+</div>
+</div>
+<!-- Header -->
+<header class="app-header">
+<h1>Поддержка принятия решений о ВА-ЭКМО при кардиогенном шоке</h1>
+<div class="header-info">
+<span>Этап <span id="currentStepText">1</span> из 4: <span id="stepTitle">Первичная оценка</span></span>
+</div>
+</header>
+<!-- Stage 1: Primary Assessment -->
+<div class="stage" id="stage1">
+<div class="stage-content">
+<h2>Этап 1: Первичная оценка</h2>
+<!-- Patient Data -->
+<div class="card">
+<div class="card__header">
+<h3>Данные пациента</h3>
+</div>
+<div class="card__body">
+<div class="form-group">
+<label class="form-label">ФИО пациента</label>
+<input class="form-control" id="patientName" placeholder="Введите ФИО" type="text"/>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Возраст</label>
+<input class="form-control" id="patientAge" max="120" min="0" type="number"/>
+</div>
+<div class="form-group">
+<label class="form-label">Пол</label>
+<select class="form-control" id="patientGender">
+<option value="">Выберите пол</option>
+<option value="male">Мужской</option>
+<option value="female">Женский</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label class="form-label">Рост (см)</label>
+<input class="form-control" id="patientHeight" max="250" min="100" placeholder="Рост в см" type="number"/>
+<div class="error-message hidden" id="heightError">Рост должен быть от 100 до 250 см</div>
+</div>
+<div class="form-group">
+<label class="form-label">Вес (кг)</label>
+<input class="form-control" id="patientWeight" max="200" min="30" placeholder="Вес в кг" step="0.1" type="number"/>
+<div class="error-message hidden" id="weightError">Вес должен быть от 30 до 200 кг</div>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Номер истории болезни</label>
+<input class="form-control" id="patientId" placeholder="Номер ИБ" type="text"/>
+</div>
+<!-- BSA and Flow Display -->
+<div class="bsa-flow-display" id="bsaFlowDisplay" style="display: none;">
+<div class="data-grid">
+<div class="data-item">
+<h4>BSA (площадь поверхности тела)</h4>
+<div class="data-value" id="bsaValue">-</div>
+<small>м²</small>
+</div>
+<div class="data-item">
+<h4>Рекомендуемая скорость перфузии</h4>
+<div class="data-value" id="flowValue">-</div>
+<small id="flowUnit">л/мин</small>
+</div>
+</div>
+<!-- Cannula recommendations with new note -->
+<div class="cannula-recommendations" id="cannulaRecommendations" style="display: none;">
+<h4>Рекомендации по размеру канюль</h4>
+<div class="cannula-grid">
+<div class="cannula-item">
+<h5>Венозная канюля</h5>
+<div class="cannula-size" id="venousCannulaSize">-</div>
+</div>
+<div class="cannula-item">
+<h5>Артериальная канюля</h5>
+<div class="cannula-size" id="arterialCannulaSize">-</div>
+</div>
+</div>
+<p class="cannula-note"><em>Окончательный выбор размера канюль после УЗИ-визуализации диаметра сосудов.</em></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Diagnostic Criteria -->
+<div class="card">
+<div class="card__header">
+<h3>Диагностические критерии кардиогенного шока</h3>
+</div>
+<div class="card__body">
+<div class="checkbox-group">
+<label class="checkbox-label">
+<input id="hypotension" type="checkbox"/>
+<span class="checkmark"></span>
+                                Гипотензия (САД &lt;90 мм рт.ст. &gt;30 мин)
+                            </label>
+<label class="checkbox-label">
+<input id="hypoperfusion" type="checkbox"/>
+<span class="checkmark"></span>
+                                Признаки гипоперфузии (олигурия, нарушение сознания, лактат &gt;2)
+                            </label>
+<label class="checkbox-label">
+<input id="cardiacIndex" type="checkbox"/>
+<span class="checkmark"></span>
+                                Сердечный индекс &lt;2.2 л/мин/м²
+                            </label>
+<!-- New diagnostic criteria -->
+<div class="diagnostic-input-group">
+<label class="checkbox-label">
+<input id="svo2Checkbox" type="checkbox"/>
+<span class="checkmark"></span>
+<div class="diagnostic-label-container">
+<span class="diagnostic-label">Центральная венозная сатурация SvO2 (&lt;60%)</span>
+<div class="diagnostic-tooltip">SvO2 &lt;60% указывает на тканевую гипоксию</div>
+</div>
+</label>
+<div class="diagnostic-input">
+<input class="form-control diagnostic-number-input" id="svo2Value" max="100" min="0" placeholder="Введите значение" step="0.1" type="number"/>
+<span class="diagnostic-unit">%</span>
+</div>
+</div>
+<div class="diagnostic-input-group">
+<label class="checkbox-label">
+<input id="pco2GapCheckbox" type="checkbox"/>
+<span class="checkmark"></span>
+<div class="diagnostic-label-container">
+<span class="diagnostic-label">Венозно-артериальная ΔpCO2 (&gt;6 мм рт. ст.)</span>
+<div class="diagnostic-tooltip">ΔpCO2 &gt;6 мм рт. ст. указывает на низкий сердечный выброс</div>
+</div>
+</label>
+<div class="diagnostic-input">
+<input class="form-control diagnostic-number-input" id="pco2GapValue" max="50" min="0" placeholder="Введите значение" step="0.1" type="number"/>
+<span class="diagnostic-unit">мм рт. ст.</span>
+</div>
+</div>
+</div>
+<!-- Shock Criteria Summary -->
+<div class="shock-criteria-summary" id="shockCriteriaSummary">
+<div class="criteria-count">
+<span class="criteria-text">Положительных критериев: </span>
+<span class="criteria-number" id="criteriaCount">0</span>
+<span class="criteria-total"> из 5</span>
+</div>
+<div class="shock-severity" id="shockSeverity">
+                                Оценка тяжести шока появится после заполнения критериев
+                            </div>
+</div>
+</div>
+</div>
+<!-- SCAI Stratification -->
+<div class="card">
+<div class="card__header">
+<h3>SCAI стратификация</h3>
+</div>
+<div class="card__body">
+<div class="scai-cards">
+<div class="scai-card" data-stage="A">
+<div class="scai-header" style="background-color: #22c55e;">A</div>
+<h4>Риск</h4>
+<p>Нормотензия, нормальная перфузия</p>
+</div>
+<div class="scai-card" data-stage="B">
+<div class="scai-header" style="background-color: #eab308;">B</div>
+<h4>Начинающийся</h4>
+<p>Гипотензия без гипоперфузии</p>
+</div>
+<div class="scai-card" data-stage="C">
+<div class="scai-header" style="background-color: #f97316;">C</div>
+<h4>Классический</h4>
+<p>Гипотензия с гипоперфузией</p>
+</div>
+<div class="scai-card" data-stage="D">
+<div class="scai-header" style="background-color: #ef4444;">D</div>
+<h4>Ухудшающийся</h4>
+<p>Рефрактерность к начальной терапии</p>
+</div>
+<div class="scai-card" data-stage="E">
+<div class="scai-header" style="background-color: #991b1b;">E</div>
+<h4>Экстремальный</h4>
+<p>Циркуляторный коллапс</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Reversible Causes -->
+<div class="card">
+<div class="card__header">
+<h3>Обратимые причины</h3>
+</div>
+<div class="card__body">
+<div class="checkbox-group">
+<label class="checkbox-label">
+<input id="ami" type="checkbox"/>
+<span class="checkmark"></span>
+                                Острый инфаркт миокарда
+                            </label>
+<label class="checkbox-label">
+<input id="myocarditis" type="checkbox"/>
+<span class="checkmark"></span>
+                                Миокардит
+                            </label>
+<label class="checkbox-label">
+<input id="mechanical" type="checkbox"/>
+<span class="checkmark"></span>
+                                Механические осложнения
+                            </label>
+<label class="checkbox-label">
+<input id="intoxication" type="checkbox"/>
+<span class="checkmark"></span>
+                                Отравления
+                            </label>
+</div>
+</div>
+</div>
+<!-- Shock Time -->
+<div class="card">
+<div class="card__header">
+<h3>Время начала шока</h3>
+</div>
+<div class="card__body">
+<div class="form-group">
+<label class="form-label">Дата и время начала шока</label>
+<input class="form-control" id="shockTime" type="datetime-local"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 2: Contraindications -->
+<div class="stage hidden" id="stage2">
+<div class="stage-content">
+<h2>Этап 2: Противопоказания</h2>
+<!-- Absolute Contraindications -->
+<div class="card">
+<div class="card__header contraindication-absolute">
+<h3>Абсолютные противопоказания</h3>
+</div>
+<div class="card__body">
+<div class="checkbox-group" id="absoluteContraindications"></div>
+</div>
+</div>
+<!-- Relative Contraindications -->
+<div class="card">
+<div class="card__header contraindication-relative">
+<h3>Относительные противопоказания</h3>
+</div>
+<div class="card__body">
+<div class="checkbox-group" id="relativeContraindications"></div>
+<!-- LV Unloading Warning - Initially Hidden -->
+<div class="lv-unloading-warning hidden" id="lvUnloadingWarning">
+<div class="warning-icon">⚠️</div>
+<div class="warning-content">
+<h4>Рекомендация по разгрузке левого желудочка</h4>
+<p>При наличии аортальной регургитации II степени и более рекомендуется разгрузка левого желудочка доступным в стационаре способом (IABP, Impella, хирургическая вентиляция ЛЖ) для предотвращения перерастяжения левого желудочка на фоне ВА-ЭКМО</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bridge Strategy -->
+<div class="card">
+<div class="card__header">
+<h3>Стратегия выхода</h3>
+</div>
+<div class="card__body">
+<div class="form-group">
+<label class="form-label">Выберите стратегию</label>
+<select class="form-control" id="bridgeStrategy">
+<option value="">Выберите стратегию</option>
+<option value="recovery">Bridge to Recovery</option>
+<option value="decision">Bridge to Decision</option>
+<option value="bridge">Bridge to Bridge</option>
+<option value="transplant">Bridge to Transplant</option>
+</select>
+</div>
+</div>
+</div>
+<!-- ECMO Assessment -->
+<div class="card">
+<div class="card__header">
+<h3>Оценка возможности ЭКМО</h3>
+</div>
+<div class="card__body">
+<div class="assessment-result" id="ecmoAssessment">
+<p>Заполните противопоказания для оценки</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 3: Prognostic Scales -->
+<div class="stage hidden" id="stage3">
+<div class="stage-content">
+<h2>Этап 3: Прогностические шкалы</h2>
+<!-- SAVE Score -->
+<div class="card">
+<div class="card__header">
+<h3>SAVE Score</h3>
+</div>
+<div class="card__body">
+<div class="score-inputs" id="saveInputs"></div>
+<div class="score-result">
+<h4>Результат SAVE: <span id="saveResult">0</span> баллов</h4>
+<p id="saveInterpretation">Интерпретация появится после заполнения</p>
+</div>
+</div>
+</div>
+<!-- ENCOURAGE Score -->
+<div class="card">
+<div class="card__header">
+<h3>ENCOURAGE Score</h3>
+</div>
+<div class="card__body">
+<div class="score-inputs" id="encourageInputs"></div>
+<div class="score-result">
+<h4>Результат ENCOURAGE: <span id="encourageResult">0</span> баллов</h4>
+<p id="encourageInterpretation">Интерпретация появится после заполнения</p>
+</div>
+</div>
+</div>
+<!-- CardShock Score -->
+<div class="card">
+<div class="card__header">
+<h3>CardShock Score</h3>
+</div>
+<div class="card__body">
+<div class="score-inputs" id="cardshockInputs"></div>
+<div class="score-result">
+<h4>Результат CardShock: <span id="cardshockResult">0</span> баллов</h4>
+<p id="cardshockInterpretation">Интерпретация появится после заполнения</p>
+</div>
+</div>
+</div>
+<!-- Integrated Assessment -->
+<div class="card">
+<div class="card__header">
+<h3>Интегральная оценка</h3>
+</div>
+<div class="card__body">
+<div id="integratedAssessment">
+<p>Заполните все шкалы для интегральной оценки</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage 4: Temporal Analysis and Decision -->
+<div class="stage hidden" id="stage4">
+<div class="stage-content">
+<h2>Этап 4: Временной анализ и решение</h2>
+<!-- Time Analysis -->
+<div class="card">
+<div class="card__header">
+<h3>Анализ времени от начала шока</h3>
+</div>
+<div class="card__body">
+<div id="timeAnalysis">
+<p>Анализ будет доступен после указания времени начала шока</p>
+</div>
+</div>
+</div>
+<!-- Organ Dysfunction -->
+<div class="card">
+<div class="card__header">
+<h3>Прогрессирование органной дисфункции</h3>
+</div>
+<div class="card__body">
+<div class="checkbox-group">
+<label class="checkbox-label">
+<input id="renalDysfunction" type="checkbox"/>
+<span class="checkmark"></span>
+                                Почечная дисфункция
+                            </label>
+<label class="checkbox-label">
+<input id="hepaticDysfunction" type="checkbox"/>
+<span class="checkmark"></span>
+                                Печеночная дисфункция
+                            </label>
+<label class="checkbox-label">
+<input id="neurologicDysfunction" type="checkbox"/>
+<span class="checkmark"></span>
+                                Неврологическая дисфункция
+                            </label>
+<label class="checkbox-label">
+<input id="respiratoryDysfunction" type="checkbox"/>
+<span class="checkmark"></span>
+                                Дыхательная дисфункция
+                            </label>
+</div>
+</div>
+</div>
+<!-- Final Decision -->
+<div class="card">
+<div class="card__header">
+<h3>Финальное решение</h3>
+</div>
+<div class="card__body">
+<div id="finalDecision">
+<p>Решение будет сгенерировано автоматически на основе всех данных</p>
+</div>
+<div class="decision-actions">
+<button class="btn btn--primary" id="generateProtocol">Генерировать протокол</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Protocol Page -->
+<div class="stage hidden" id="protocolPage">
+<div class="stage-content">
+<div class="protocol-header">
+<h2>Протокол заключения</h2>
+<div class="protocol-actions no-print">
+<button class="btn btn--outline" id="printProtocol">Печать протокола</button>
+<button class="btn btn--outline" id="savePDF">Сохранить PDF</button>
+<button class="btn btn--outline" id="exportData">Экспорт данных</button>
+<button class="btn btn--secondary" id="backToStages">Вернуться к этапам</button>
+</div>
+</div>
+<div class="protocol-content" id="protocolContent">
+<!-- Protocol content will be generated here -->
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<div class="navigation no-print">
+<button class="btn btn--outline" disabled="" id="prevBtn">Назад</button>
+<button class="btn btn--primary" id="nextBtn">Далее</button>
+</div>
+<!-- Auto-save indicator -->
+<div class="autosave-indicator" id="autosaveIndicator">
+<span>Автосохранение...</span>
+</div>
+</div>
+<script src="app.js"></script>
+<script>
+// VA-ECMO Decision Support Application
+class ECMODecisionApp {
+    constructor() {
+        this.currentStage = 1;
+        this.data = {
+            patient: {},
+            diagnosis: {},
+            additionalCriteria: {
+                svo2: {
+                    checked: false,
+                    value: null
+                },
+                pco2Gap: {
+                    checked: false,
+                    value: null
+                }
+            },
+            scai: '',
+            causes: {},
+            shockTime: '',
+            contraindications: {
+                absolute: [],
+                relative: []
+            },
+            bridgeStrategy: '',
+            scores: {
+                save: 0,
+                encourage: 0,
+                cardshock: 0
+            },
+            organDysfunction: {},
+            finalDecision: '',
+            perfusion: {
+                bsa: 0,
+                flow: 0,
+                venousCannula: '',
+                arterialCannula: ''
+            }
+        };
+        
+        this.appData = {
+            additional_diagnostic_criteria: {
+                "svo2": {
+                    "name": "Центральная венозная сатурация SvO2",
+                    "threshold": 60,
+                    "unit": "%",
+                    "operator": "<",
+                    "description": "Маркер тканевой гипоксии; SvO2 <60 % ассоциировано с NNT 2.8 для ЭКМО"
+                },
+                "pco2Gap": {
+                    "name": "Вено-артериальная ΔpCO2",
+                    "threshold": 6,
+                    "unit": "мм рт. ст.",
+                    "operator": ">",
+                    "description": "Маркер низкого сердечного выброса; ΔpCO2 >6 мм рт. ст. ассоциировано с NNT 3.5 для ЭКМО"
+                }
+            },
+            scai_stages: {
+                "A": {"name": "Риск", "color": "#22c55e", "description": "Нормотензия, нормальная перфузия", "ecmo_indication": false},
+                "B": {"name": "Начинающийся", "color": "#eab308", "description": "Гипотензия без гипоперфузии", "ecmo_indication": false},
+                "C": {"name": "Классический", "color": "#f97316", "description": "Гипотензия с гипоперфузией", "ecmo_indication": true},
+                "D": {"name": "Ухудшающийся", "color": "#ef4444", "description": "Рефрактерность к начальной терапии", "ecmo_indication": true},
+                "E": {"name": "Экстремальный", "color": "#991b1b", "description": "Циркуляторный коллапс", "ecmo_indication": true}
+            },
+            save_score_factors: [
+                {"name": "age", "label": "Возраст", "type": "number", "points": {"<38": 7, "38-52": 4, "53-62": 3, ">62": 0}},
+                {"name": "weight", "label": "Вес (кг)", "type": "number", "points": {"<65": 1, "65-89": 2, ">89": 0}},
+                {"name": "diagnosis", "label": "Диагноз", "type": "select", "options": ["Кардиомиопатия", "Миокардит", "ОИМ", "Другое"], "points": {"Кардиомиопатия": -3, "Миокардит": 3, "ОИМ": -2, "Другое": 0}},
+                {"name": "cpr_before", "label": "СЛР до ЭКМО", "type": "boolean", "points": {"true": -2, "false": 0}},
+                {"name": "renal_failure", "label": "Почечная недостаточность", "type": "boolean", "points": {"true": -3, "false": 0}},
+                {"name": "liver_failure", "label": "Печеночная недостаточность", "type": "boolean", "points": {"true": -3, "false": 0}}
+            ],
+            encourage_factors: [
+                {"name": "age_over_60", "label": "Возраст >60 лет", "type": "boolean", "points": 3},
+                {"name": "female", "label": "Женский пол", "type": "boolean", "points": 2},
+                {"name": "bmi_over_25", "label": "ИМТ >25", "type": "boolean", "points": 2},
+                {"name": "glasgow_under_6", "label": "Шкала Глазго <6", "type": "boolean", "points": 4},
+                {"name": "creatinine", "label": "Креатинин >150 мкмоль/л", "type": "boolean", "points": 3},
+                {"name": "lactate", "label": "Лактат", "type": "select", "options": ["<2", "2-8", ">8"], "points": {"<2": 0, "2-8": 2, ">8": 8}},
+                {"name": "prothrombin", "label": "Активность протромбина <50%", "type": "boolean", "points": 2}
+            ],
+            cardshock_factors: [
+                {"name": "age_over_75", "label": "Возраст >75 лет", "type": "boolean", "points": 1},
+                {"name": "confusion", "label": "Спутанность сознания", "type": "boolean", "points": 1},
+                {"name": "previous_mi", "label": "Предшествующий ИМ", "type": "boolean", "points": 1},
+                {"name": "acs_etiology", "label": "Этиология ОКС", "type": "boolean", "points": 1},
+                {"name": "lvef_under_40", "label": "ФВЛЖ <40%", "type": "boolean", "points": 1},
+                {"name": "lactate_level", "label": "Лактат ммоль/л", "type": "number", "points": "continuous"},
+                {"name": "egfr", "label": "СКФ мл/мин/1.73м²", "type": "number", "points": "continuous"}
+            ],
+            absolute_contraindications: [
+                "Некурабельные злокачественные новообразования",
+                "Необратимое повреждение мозга (кома >72 ч, фиксированные зрачки)",
+                "Неконтролируемое кровотечение (активное, массивное)",
+                "Тяжелая периферическая сосудистая болезнь",
+                "Отказ пациента/семьи от агрессивного лечения"
+            ],
+            relative_contraindications: [
+                "Возраст >75-80 лет",
+                "Необратимая полиорганная недостаточность",
+                "Длительная СЛР без признаков восстановления функции мозга",
+                "Терминальная стадия основного заболевания",
+                "Индекс массы тела >40 кг/м²",
+                "Аортальная регургитация II степени и более"
+            ],
+            venous_cannula_table: [
+                {"flow_min": 0, "flow_max": 350, "size": "8 Fr"},
+                {"flow_min": 350, "flow_max": 600, "size": "10 Fr"},
+                {"flow_min": 600, "flow_max": 1000, "size": "12 Fr"},
+                {"flow_min": 1000, "flow_max": 1400, "size": "14 Fr"},
+                {"flow_min": 1400, "flow_max": 1500, "size": "17 Fr"},
+                {"flow_min": 1500, "flow_max": 2500, "size": "19 Fr"},
+                {"flow_min": 2500, "flow_max": 3000, "size": "21 Fr"},
+                {"flow_min": 3000, "flow_max": 3500, "size": "23 Fr"},
+                {"flow_min": 3500, "flow_max": 4500, "size": "25 Fr"},
+                {"flow_min": 4500, "flow_max": 6000, "size": "27-29 Fr"}
+            ],
+            arterial_cannula_table: [
+                {"flow_min": 0, "flow_max": 400, "size": "8 Fr"},
+                {"flow_min": 400, "flow_max": 700, "size": "10 Fr"},
+                {"flow_min": 700, "flow_max": 1200, "size": "12 Fr"},
+                {"flow_min": 1200, "flow_max": 1700, "size": "14 Fr"},
+                {"flow_min": 1700, "flow_max": 2000, "size": "15 Fr"},
+                {"flow_min": 2000, "flow_max": 2500, "size": "17 Fr"},
+                {"flow_min": 2500, "flow_max": 3500, "size": "19 Fr"},
+                {"flow_min": 3500, "flow_max": 10000, "size": "21 Fr"}
+            ]
+        };
+        
+        this.init();
+    }
+    
+    init() {
+        this.loadData();
+        this.setupEventListeners();
+        this.setupAutoSave();
+        this.updateUI();
+        // Delay initialization to ensure DOM is ready
+        setTimeout(() => {
+            this.generateContraindications();
+            this.generateScoreInputs();
+            this.updateShockCriteriaCount();
+        }, 100);
+    }
+    
+    // BSA calculation using Mosteller formula
+    calculateBSA(height, weight) {
+        if (!height || !weight || height < 100 || height > 250 || weight < 30 || weight > 200) {
+            return 0;
+        }
+        return Math.sqrt((height * weight) / 3600);
+    }
+    
+    // Flow calculation for VA-ECMO
+    calculateFlow(bsa) {
+        if (!bsa) return 0;
+        return bsa * 2.4; // л/мин
+    }
+    
+    // Get cannula recommendations based on flow
+    getCannulaRecommendation(flowMlPerMin) {
+        const venous = this.appData.venous_cannula_table.find(item => 
+            flowMlPerMin >= item.flow_min && flowMlPerMin <= item.flow_max
+        );
+        const arterial = this.appData.arterial_cannula_table.find(item => 
+            flowMlPerMin >= item.flow_min && flowMlPerMin <= item.flow_max
+        );
+        
+        return {
+            venous: venous ? venous.size : "Не определен",
+            arterial: arterial ? arterial.size : "Не определен"
+        };
+    }
+    
+    // Validate height and weight
+    validateHeightWeight(height, weight) {
+        const errors = {};
+        
+        if (height && (height < 100 || height > 250)) {
+            errors.height = true;
+        }
+        
+        if (weight && (weight < 30 || weight > 200)) {
+            errors.weight = true;
+        }
+        
+        return errors;
+    }
+    
+    // Count positive shock criteria
+    getShockCriteriaCount() {
+        let count = 0;
+        
+        // Traditional criteria
+        if (document.getElementById('hypotension')?.checked) count++;
+        if (document.getElementById('hypoperfusion')?.checked) count++;
+        if (document.getElementById('cardiacIndex')?.checked) count++;
+        
+        // New additional criteria
+        if (document.getElementById('svo2Checkbox')?.checked) count++;
+        if (document.getElementById('pco2GapCheckbox')?.checked) count++;
+        
+        return count;
+    }
+    
+    // Update shock criteria display
+    updateShockCriteriaCount() {
+        const count = this.getShockCriteriaCount();
+        const criteriaCountEl = document.getElementById('criteriaCount');
+        const shockSeverityEl = document.getElementById('shockSeverity');
+        
+        if (criteriaCountEl) {
+            criteriaCountEl.textContent = count;
+        }
+        
+        if (shockSeverityEl) {
+            let severity = '';
+            let className = '';
+            
+            if (count === 0) {
+                severity = 'Критерии кардиогенного шока не выполнены';
+                className = 'mild';
+            } else if (count === 1) {
+                severity = 'Легкий шок - требуется дополнительная оценка';
+                className = 'mild';
+            } else if (count === 2) {
+                severity = 'Тяжелый шок - сильное показание к ЭКМО';
+                className = 'severe';
+            } else if (count >= 3) {
+                severity = 'Критический шок - абсолютное показание к ЭКМО';
+                className = 'critical';
+            }
+            
+            shockSeverityEl.textContent = severity;
+            shockSeverityEl.className = `shock-severity ${className}`;
+        }
+        
+        this.saveData();
+    }
+    
+    // Update perfusion calculations
+    updatePerfusionCalculations() {
+        const height = parseFloat(document.getElementById('patientHeight')?.value || 0);
+        const weight = parseFloat(document.getElementById('patientWeight')?.value || 0);
+        
+        // Validate input
+        const errors = this.validateHeightWeight(height, weight);
+        
+        // Show/hide error messages
+        const heightError = document.getElementById('heightError');
+        const weightError = document.getElementById('weightError');
+        const heightInput = document.getElementById('patientHeight');
+        const weightInput = document.getElementById('patientWeight');
+        
+        if (errors.height) {
+            heightError?.classList.remove('hidden');
+            heightInput?.classList.add('error');
+        } else {
+            heightError?.classList.add('hidden');
+            heightInput?.classList.remove('error');
+        }
+        
+        if (errors.weight) {
+            weightError?.classList.remove('hidden');
+            weightInput?.classList.add('error');
+        } else {
+            weightError?.classList.add('hidden');
+            weightInput?.classList.remove('error');
+        }
+        
+        // Calculate if valid
+        if (height && weight && !errors.height && !errors.weight) {
+            const bsa = this.calculateBSA(height, weight);
+            const flowLMin = this.calculateFlow(bsa);
+            const flowMlMin = flowLMin * 1000;
+            const cannulas = this.getCannulaRecommendation(flowMlMin);
+            
+            // Update data
+            this.data.perfusion = {
+                bsa: bsa,
+                flow: flowLMin,
+                venousCannula: cannulas.venous,
+                arterialCannula: cannulas.arterial
+            };
+            
+            // Update display
+            const bsaValueEl = document.getElementById('bsaValue');
+            const flowValueEl = document.getElementById('flowValue');
+            const bsaFlowDisplayEl = document.getElementById('bsaFlowDisplay');
+            const cannulaRecommendationsEl = document.getElementById('cannulaRecommendations');
+            const venousCannulaEl = document.getElementById('venousCannulaSize');
+            const arterialCannulaEl = document.getElementById('arterialCannulaSize');
+            
+            if (bsaValueEl) bsaValueEl.textContent = bsa.toFixed(2);
+            if (flowValueEl) flowValueEl.textContent = flowLMin.toFixed(1);
+            if (bsaFlowDisplayEl) bsaFlowDisplayEl.style.display = 'block';
+            
+            // Show cannula recommendations
+            if (cannulaRecommendationsEl) cannulaRecommendationsEl.style.display = 'block';
+            if (venousCannulaEl) venousCannulaEl.textContent = cannulas.venous;
+            if (arterialCannulaEl) arterialCannulaEl.textContent = cannulas.arterial;
+            
+            this.saveData();
+        } else if (height || weight) {
+            const bsaFlowDisplayEl = document.getElementById('bsaFlowDisplay');
+            const bsaValueEl = document.getElementById('bsaValue');
+            const flowValueEl = document.getElementById('flowValue');
+            const cannulaRecommendationsEl = document.getElementById('cannulaRecommendations');
+            
+            if (bsaFlowDisplayEl) bsaFlowDisplayEl.style.display = 'block';
+            if (bsaValueEl) bsaValueEl.textContent = '-';
+            if (flowValueEl) flowValueEl.textContent = '-';
+            if (cannulaRecommendationsEl) cannulaRecommendationsEl.style.display = 'none';
+        } else {
+            const bsaFlowDisplayEl = document.getElementById('bsaFlowDisplay');
+            if (bsaFlowDisplayEl) bsaFlowDisplayEl.style.display = 'none';
+        }
+    }
+    
+    // Handle additional diagnostic criteria
+    handleAdditionalCriteria(criteriaType, value) {
+        const criteriaConfig = this.appData.additional_diagnostic_criteria[criteriaType];
+        if (!criteriaConfig) return;
+        
+        const checkboxEl = document.getElementById(`${criteriaType}Checkbox`);
+        const numericValue = parseFloat(value);
+        
+        // Auto-check based on threshold
+        if (!isNaN(numericValue)) {
+            this.data.additionalCriteria[criteriaType].value = numericValue;
+            
+            let shouldCheck = false;
+            if (criteriaConfig.operator === '<' && numericValue < criteriaConfig.threshold) {
+                shouldCheck = true;
+            } else if (criteriaConfig.operator === '>' && numericValue > criteriaConfig.threshold) {
+                shouldCheck = true;
+            }
+            
+            if (checkboxEl) {
+                checkboxEl.checked = shouldCheck;
+                this.data.additionalCriteria[criteriaType].checked = shouldCheck;
+            }
+        } else {
+            this.data.additionalCriteria[criteriaType].value = null;
+        }
+        
+        // Force update of criteria count
+        setTimeout(() => {
+            this.updateShockCriteriaCount();
+        }, 50);
+    }
+    
+    setupEventListeners() {
+        // Navigation buttons - Fix the event listeners
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.nextStage();
+            });
+        }
+        
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.prevStage();
+            });
+        }
+        
+        // Step navigation - Fix the step navigation
+        document.querySelectorAll('.step').forEach((step, index) => {
+            step.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.currentStage = index + 1;
+                this.updateUI();
+            });
+        });
+        
+        // SCAI selection
+        document.querySelectorAll('.scai-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.selectSCAI(e.currentTarget.dataset.stage);
+            });
+        });
+        
+        // Protocol generation
+        const generateProtocolBtn = document.getElementById('generateProtocol');
+        if (generateProtocolBtn) {
+            generateProtocolBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.generateProtocol();
+            });
+        }
+        
+        // Protocol actions
+        const printProtocolBtn = document.getElementById('printProtocol');
+        const backToStagesBtn = document.getElementById('backToStages');
+        const exportDataBtn = document.getElementById('exportData');
+        
+        if (printProtocolBtn) {
+            printProtocolBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.print();
+            });
+        }
+        
+        if (backToStagesBtn) {
+            backToStagesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.showStage(4);
+            });
+        }
+        
+        if (exportDataBtn) {
+            exportDataBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.exportData();
+            });
+        }
+        
+        // Form inputs
+        this.setupFormListeners();
+    }
+    
+    setupFormListeners() {
+        // Patient data - standard fields
+        const patientFields = ['patientName', 'patientAge', 'patientGender', 'patientId'];
+        patientFields.forEach(field => {
+            const element = document.getElementById(field);
+            if (element) {
+                element.addEventListener('change', () => this.saveData());
+                element.addEventListener('input', () => this.saveData());
+            }
+        });
+        
+        // Height and weight with live calculation
+        const heightInput = document.getElementById('patientHeight');
+        const weightInput = document.getElementById('patientWeight');
+        
+        if (heightInput) {
+            heightInput.addEventListener('input', (e) => {
+                clearTimeout(this.heightTimer);
+                this.heightTimer = setTimeout(() => {
+                    this.updatePerfusionCalculations();
+                }, 300);
+            });
+            
+            heightInput.addEventListener('change', () => {
+                this.updatePerfusionCalculations();
+            });
+        }
+        
+        if (weightInput) {
+            weightInput.addEventListener('input', (e) => {
+                clearTimeout(this.weightTimer);
+                this.weightTimer = setTimeout(() => {
+                    this.updatePerfusionCalculations();
+                }, 300);
+            });
+            
+            weightInput.addEventListener('change', () => {
+                this.updatePerfusionCalculations();
+            });
+        }
+        
+        // Traditional diagnostic criteria
+        const diagnosticFields = ['hypotension', 'hypoperfusion', 'cardiacIndex'];
+        diagnosticFields.forEach(field => {
+            const element = document.getElementById(field);
+            if (element) {
+                element.addEventListener('change', (e) => {
+                    setTimeout(() => {
+                        this.updateShockCriteriaCount();
+                    }, 50);
+                    this.saveData();
+                });
+            }
+        });
+        
+        // New diagnostic criteria - checkboxes
+        const svo2Checkbox = document.getElementById('svo2Checkbox');
+        const pco2GapCheckbox = document.getElementById('pco2GapCheckbox');
+        
+        if (svo2Checkbox) {
+            svo2Checkbox.addEventListener('change', (e) => {
+                this.data.additionalCriteria.svo2.checked = e.target.checked;
+                setTimeout(() => {
+                    this.updateShockCriteriaCount();
+                }, 50);
+                this.saveData();
+            });
+        }
+        
+        if (pco2GapCheckbox) {
+            pco2GapCheckbox.addEventListener('change', (e) => {
+                this.data.additionalCriteria.pco2Gap.checked = e.target.checked;
+                setTimeout(() => {
+                    this.updateShockCriteriaCount();
+                }, 50);
+                this.saveData();
+            });
+        }
+        
+        // New diagnostic criteria - numeric inputs
+        const svo2Value = document.getElementById('svo2Value');
+        const pco2GapValue = document.getElementById('pco2GapValue');
+        
+        if (svo2Value) {
+            svo2Value.addEventListener('input', (e) => {
+                this.handleAdditionalCriteria('svo2', e.target.value);
+            });
+            svo2Value.addEventListener('change', (e) => {
+                this.handleAdditionalCriteria('svo2', e.target.value);
+            });
+        }
+        
+        if (pco2GapValue) {
+            pco2GapValue.addEventListener('input', (e) => {
+                this.handleAdditionalCriteria('pco2Gap', e.target.value);
+            });
+            pco2GapValue.addEventListener('change', (e) => {
+                this.handleAdditionalCriteria('pco2Gap', e.target.value);
+            });
+        }
+        
+        // Reversible causes
+        const causeFields = ['ami', 'myocarditis', 'mechanical', 'intoxication'];
+        causeFields.forEach(field => {
+            const element = document.getElementById(field);
+            if (element) {
+                element.addEventListener('change', () => this.saveData());
+            }
+        });
+        
+        // Shock time
+        const shockTimeEl = document.getElementById('shockTime');
+        if (shockTimeEl) {
+            shockTimeEl.addEventListener('change', () => {
+                this.data.shockTime = shockTimeEl.value;
+                this.saveData();
+                this.updateTimeAnalysis();
+            });
+        }
+        
+        // Bridge strategy
+        const bridgeEl = document.getElementById('bridgeStrategy');
+        if (bridgeEl) {
+            bridgeEl.addEventListener('change', () => {
+                this.data.bridgeStrategy = bridgeEl.value;
+                this.saveData();
+            });
+        }
+        
+        // Organ dysfunction
+        const organFields = ['renalDysfunction', 'hepaticDysfunction', 'neurologicDysfunction', 'respiratoryDysfunction'];
+        organFields.forEach(field => {
+            const element = document.getElementById(field);
+            if (element) {
+                element.addEventListener('change', () => this.saveData());
+            }
+        });
+    }
+    
+    generateContraindications() {
+        const absoluteContainer = document.getElementById('absoluteContraindications');
+        const relativeContainer = document.getElementById('relativeContraindications');
+        
+        if (absoluteContainer) {
+            absoluteContainer.innerHTML = this.appData.absolute_contraindications.map((item, index) => `
+                <label class="checkbox-label">
+                    <input type="checkbox" id="abs_${index}" data-type="absolute" data-index="${index}">
+                    <span class="checkmark"></span>
+                    ${item}
+                </label>
+            `).join('');
+        }
+        
+        if (relativeContainer) {
+            relativeContainer.innerHTML = this.appData.relative_contraindications.map((item, index) => `
+                <label class="checkbox-label">
+                    <input type="checkbox" id="rel_${index}" data-type="relative" data-index="${index}">
+                    <span class="checkmark"></span>
+                    ${item}
+                </label>
+            `).join('');
+        }
+        
+        // Add event listeners for contraindications
+        setTimeout(() => {
+            document.querySelectorAll('[data-type="absolute"], [data-type="relative"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    this.updateContraindications();
+                    this.updateECMOAssessment();
+                    
+                    // Check for aortic regurgitation (index 5 in relative contraindications)
+                    if (e.target.dataset.type === 'relative' && e.target.dataset.index === '5') {
+                        this.toggleLVUnloadingWarning(e.target.checked);
+                    }
+                });
+            });
+        }, 100);
+    }
+    
+    // Toggle LV unloading warning based on aortic regurgitation selection
+    toggleLVUnloadingWarning(isChecked) {
+        const warningEl = document.getElementById('lvUnloadingWarning');
+        if (warningEl) {
+            if (isChecked) {
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+        }
+    }
+    
+    generateScoreInputs() {
+        this.generateSAVEInputs();
+        this.generateENCOURAGEInputs();
+        this.generateCardShockInputs();
+    }
+    
+    generateSAVEInputs() {
+        const container = document.getElementById('saveInputs');
+        if (!container) return;
+        
+        container.innerHTML = this.appData.save_score_factors.map(factor => {
+            if (factor.type === 'boolean') {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <select class="form-control" data-score="save" data-factor="${factor.name}">
+                            <option value="">Выберите</option>
+                            <option value="true">Да</option>
+                            <option value="false">Нет</option>
+                        </select>
+                    </div>
+                `;
+            } else if (factor.type === 'select' && factor.options) {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <select class="form-control" data-score="save" data-factor="${factor.name}">
+                            <option value="">Выберите</option>
+                            ${factor.options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <input type="number" class="form-control" data-score="save" data-factor="${factor.name}" placeholder="Введите значение">
+                    </div>
+                `;
+            }
+        }).join('');
+        
+        setTimeout(() => {
+            container.querySelectorAll('[data-score="save"]').forEach(input => {
+                input.addEventListener('change', () => this.calculateSAVE());
+            });
+        }, 100);
+    }
+    
+    generateENCOURAGEInputs() {
+        const container = document.getElementById('encourageInputs');
+        if (!container) return;
+        
+        container.innerHTML = this.appData.encourage_factors.map(factor => {
+            if (factor.type === 'boolean') {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <select class="form-control" data-score="encourage" data-factor="${factor.name}">
+                            <option value="">Выберите</option>
+                            <option value="true">Да</option>
+                            <option value="false">Нет</option>
+                        </select>
+                    </div>
+                `;
+            } else if (factor.type === 'select' && factor.options) {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <select class="form-control" data-score="encourage" data-factor="${factor.name}">
+                            <option value="">Выберите</option>
+                            ${factor.options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            }
+            return '';
+        }).join('');
+        
+        setTimeout(() => {
+            container.querySelectorAll('[data-score="encourage"]').forEach(input => {
+                input.addEventListener('change', () => this.calculateENCOURAGE());
+            });
+        }, 100);
+    }
+    
+    generateCardShockInputs() {
+        const container = document.getElementById('cardshockInputs');
+        if (!container) return;
+        
+        container.innerHTML = this.appData.cardshock_factors.map(factor => {
+            if (factor.type === 'boolean') {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <select class="form-control" data-score="cardshock" data-factor="${factor.name}">
+                            <option value="">Выберите</option>
+                            <option value="true">Да</option>
+                            <option value="false">Нет</option>
+                        </select>
+                    </div>
+                `;
+            } else if (factor.type === 'number') {
+                return `
+                    <div class="score-input-group">
+                        <label>${factor.label}</label>
+                        <input type="number" class="form-control" data-score="cardshock" data-factor="${factor.name}" step="0.1" placeholder="Введите значение">
+                    </div>
+                `;
+            }
+            return '';
+        }).join('');
+        
+        setTimeout(() => {
+            container.querySelectorAll('[data-score="cardshock"]').forEach(input => {
+                input.addEventListener('change', () => this.calculateCardShock());
+            });
+        }, 100);
+    }
+    
+    calculateSAVE() {
+        let score = 0;
+        const inputs = document.querySelectorAll('[data-score="save"]');
+        
+        inputs.forEach(input => {
+            const factor = this.appData.save_score_factors.find(f => f.name === input.dataset.factor);
+            if (!factor || !input.value) return;
+            
+            if (factor.type === 'number') {
+                const value = parseInt(input.value);
+                if (factor.name === 'age') {
+                    if (value < 38) score += 7;
+                    else if (value <= 52) score += 4;
+                    else if (value <= 62) score += 3;
+                    else score += 0;
+                } else if (factor.name === 'weight') {
+                    if (value < 65) score += 1;
+                    else if (value <= 89) score += 2;
+                    else score += 0;
+                }
+            } else {
+                const points = factor.points[input.value];
+                if (points !== undefined) score += points;
+            }
+        });
+        
+        this.data.scores.save = score;
+        const saveResultEl = document.getElementById('saveResult');
+        if (saveResultEl) saveResultEl.textContent = score;
+        
+        let interpretation = '';
+        if (score >= 5) interpretation = 'Высокая вероятность выживания';
+        else if (score >= 0) interpretation = 'Умеренная вероятность выживания';
+        else if (score >= -5) interpretation = 'Низкая вероятность выживания';
+        else interpretation = 'Очень низкая вероятность выживания';
+        
+        const saveInterpretationEl = document.getElementById('saveInterpretation');
+        if (saveInterpretationEl) saveInterpretationEl.textContent = interpretation;
+        
+        this.saveData();
+    }
+    
+    calculateENCOURAGE() {
+        let score = 0;
+        const inputs = document.querySelectorAll('[data-score="encourage"]');
+        
+        inputs.forEach(input => {
+            const factor = this.appData.encourage_factors.find(f => f.name === input.dataset.factor);
+            if (!factor || !input.value) return;
+            
+            if (factor.type === 'boolean' && input.value === 'true') {
+                score += factor.points;
+            } else if (factor.type === 'select') {
+                const points = factor.points[input.value];
+                if (points !== undefined) score += points;
+            }
+        });
+        
+        this.data.scores.encourage = score;
+        const encourageResultEl = document.getElementById('encourageResult');
+        if (encourageResultEl) encourageResultEl.textContent = score;
+        
+        let interpretation = '';
+        if (score <= 7) interpretation = 'Низкий риск госпитальной смертности';
+        else if (score <= 14) interpretation = 'Умеренный риск госпитальной смертности';
+        else interpretation = 'Высокий риск госпитальной смертности';
+        
+        const encourageInterpretationEl = document.getElementById('encourageInterpretation');
+        if (encourageInterpretationEl) encourageInterpretationEl.textContent = interpretation;
+        
+        this.saveData();
+    }
+    
+    calculateCardShock() {
+        let score = 0;
+        const inputs = document.querySelectorAll('[data-score="cardshock"]');
+        
+        inputs.forEach(input => {
+            const factor = this.appData.cardshock_factors.find(f => f.name === input.dataset.factor);
+            if (!factor || !input.value) return;
+            
+            if (factor.type === 'boolean' && input.value === 'true') {
+                score += factor.points;
+            } else if (factor.type === 'number') {
+                const value = parseFloat(input.value);
+                if (factor.name === 'lactate_level') {
+                    score += Math.round(value * 0.5); // Simplified calculation
+                } else if (factor.name === 'egfr') {
+                    if (value < 60) score += 1;
+                }
+            }
+        });
+        
+        this.data.scores.cardshock = score;
+        const cardshockResultEl = document.getElementById('cardshockResult');
+        if (cardshockResultEl) cardshockResultEl.textContent = score;
+        
+        let interpretation = '';
+        if (score <= 2) interpretation = 'Низкий риск госпитальной смертности';
+        else if (score <= 4) interpretation = 'Умеренный риск госпитальной смертности';
+        else interpretation = 'Высокий риск госпитальной смертности';
+        
+        const cardshockInterpretationEl = document.getElementById('cardshockInterpretation');
+        if (cardshockInterpretationEl) cardshockInterpretationEl.textContent = interpretation;
+        
+        this.saveData();
+        this.updateIntegratedAssessment();
+    }
+    
+    updateIntegratedAssessment() {
+        const container = document.getElementById('integratedAssessment');
+        if (!container) return;
+        
+        const { save, encourage, cardshock } = this.data.scores;
+        
+        let riskLevel = 'medium';
+        let recommendation = '';
+        
+        if (save >= 0 && encourage <= 7 && cardshock <= 2) {
+            riskLevel = 'low';
+            recommendation = 'Благоприятный прогноз для ЭКМО терапии';
+        } else if (save < -5 || encourage > 14 || cardshock > 4) {
+            riskLevel = 'high';
+            recommendation = 'Неблагоприятный прогноз для ЭКМО терапии';
+        } else {
+            riskLevel = 'medium';
+            recommendation = 'Умеренный риск, требуется индивидуальная оценка';
+        }
+        
+        container.innerHTML = `
+            <div class="assessment-result ${riskLevel === 'low' ? 'favorable' : riskLevel === 'high' ? 'unfavorable' : 'conditional'}">
+                <h4>Интегральная оценка</h4>
+                <p><strong>SAVE:</strong> ${save} баллов</p>
+                <p><strong>ENCOURAGE:</strong> ${encourage} баллов</p>
+                <p><strong>CardShock:</strong> ${cardshock} баллов</p>
+                <p><strong>Заключение:</strong> ${recommendation}</p>
+            </div>
+        `;
+    }
+    
+    selectSCAI(stage) {
+        document.querySelectorAll('.scai-card').forEach(card => card.classList.remove('selected'));
+        const targetCard = document.querySelector(`[data-stage="${stage}"]`);
+        if (targetCard) targetCard.classList.add('selected');
+        this.data.scai = stage;
+        this.saveData();
+    }
+    
+    updateContraindications() {
+        this.data.contraindications.absolute = [];
+        this.data.contraindications.relative = [];
+        
+        document.querySelectorAll('[data-type="absolute"]:checked').forEach(checkbox => {
+            this.data.contraindications.absolute.push(parseInt(checkbox.dataset.index));
+        });
+        
+        document.querySelectorAll('[data-type="relative"]:checked').forEach(checkbox => {
+            this.data.contraindications.relative.push(parseInt(checkbox.dataset.index));
+        });
+        
+        this.saveData();
+    }
+    
+    updateECMOAssessment() {
+        const container = document.getElementById('ecmoAssessment');
+        if (!container) return;
+        
+        const hasAbsolute = this.data.contraindications.absolute.length > 0;
+        const hasRelative = this.data.contraindications.relative.length > 0;
+        const criteriaCount = this.getShockCriteriaCount();
+        const hasAorticRegurg = this.data.contraindications.relative.includes(5); // Index 5 is aortic regurgitation
+        
+        let assessment = '';
+        let className = '';
+        
+        if (hasAbsolute) {
+            assessment = 'ЭКМО противопоказана из-за абсолютных противопоказаний';
+            className = 'unfavorable';
+        } else if (criteriaCount >= 2) {
+            if (hasRelative && hasAorticRegurg) {
+                assessment = 'ЭКМО показана с обязательной разгрузкой ЛЖ при аортальной регургитации II ст. и более';
+                className = 'conditional';
+            } else if (hasRelative) {
+                assessment = 'ЭКМО показана с учетом относительных противопоказаний';
+                className = 'conditional';
+            } else {
+                assessment = 'ЭКМО показана - противопоказаний не выявлено';
+                className = 'favorable';
+            }
+        } else {
+            assessment = 'Недостаточно критериев для показания к ЭКМО';
+            className = 'conditional';
+        }
+        
+        container.innerHTML = `<div class="assessment-result ${className}"><p>${assessment}</p></div>`;
+    }
+    
+    updateTimeAnalysis() {
+        const container = document.getElementById('timeAnalysis');
+        if (!container || !this.data.shockTime) return;
+        
+        const shockStart = new Date(this.data.shockTime);
+        const now = new Date();
+        const hoursDiff = (now - shockStart) / (1000 * 60 * 60);
+        
+        let timeClass = 'favorable';
+        let timeText = '';
+        let recommendation = '';
+        
+        if (hoursDiff < 6) {
+            timeClass = 'favorable';
+            timeText = `${Math.round(hoursDiff)} часов (оптимальное время)`;
+            recommendation = 'Оптимальное время для начала ЭКМО терапии';
+        } else if (hoursDiff < 24) {
+            timeClass = 'warning';
+            timeText = `${Math.round(hoursDiff)} часов (приемлемое время)`;
+            recommendation = 'Приемлемое время, но эффективность может снижаться';
+        } else {
+            timeClass = 'critical';
+            timeText = `${Math.round(hoursDiff)} часов (критическое время)`;
+            recommendation = 'Критическое время, польза ЭКМО сомнительна';
+        }
+        
+        container.innerHTML = `
+            <div class="time-indicator ${timeClass}">${timeText}</div>
+            <p>${recommendation}</p>
+        `;
+        
+        this.generateFinalDecision();
+    }
+    
+    generateFinalDecision() {
+        const container = document.getElementById('finalDecision');
+        if (!container) return;
+        
+        const hasAbsolute = this.data.contraindications.absolute.length > 0;
+        const scaiIndication = this.appData.scai_stages[this.data.scai]?.ecmo_indication;
+        const timeOk = this.getTimeStatus() !== 'critical';
+        const scoresOk = this.getScoresStatus() !== 'high';
+        const criteriaCount = this.getShockCriteriaCount();
+        
+        let decision = '';
+        let className = '';
+        
+        if (hasAbsolute) {
+            decision = 'ЭКМО НЕ РЕКОМЕНДОВАНА из-за абсолютных противопоказаний';
+            className = 'unfavorable';
+        } else if (criteriaCount < 2) {
+            decision = 'ЭКМО НЕ ПОКАЗАНА - недостаточно критериев кардиогенного шока';
+            className = 'conditional';
+        } else if (criteriaCount >= 3 && timeOk && scoresOk) {
+            decision = 'ЭКМО НАСТОЯТЕЛЬНО РЕКОМЕНДОВАНА (критический шок)';
+            className = 'favorable';
+        } else if (criteriaCount >= 2 && scaiIndication && timeOk) {
+            decision = 'ЭКМО РЕКОМЕНДОВАНА (тяжелый шок)';
+            className = 'favorable';
+        } else {
+            decision = 'ЭКМО ВОЗМОЖНА с осторожностью и индивидуальной оценкой';
+            className = 'conditional';
+        }
+        
+        this.data.finalDecision = decision;
+        container.innerHTML = `<div class="assessment-result ${className}"><h4>${decision}</h4></div>`;
+        this.saveData();
+    }
+    
+    getTimeStatus() {
+        if (!this.data.shockTime) return 'unknown';
+        const hoursDiff = (new Date() - new Date(this.data.shockTime)) / (1000 * 60 * 60);
+        if (hoursDiff < 6) return 'optimal';
+        if (hoursDiff < 24) return 'acceptable';
+        return 'critical';
+    }
+    
+    getScoresStatus() {
+        const { save, encourage, cardshock } = this.data.scores;
+        if (save < -5 || encourage > 14 || cardshock > 4) return 'high';
+        if (save >= 0 && encourage <= 7 && cardshock <= 2) return 'low';
+        return 'medium';
+    }
+    
+    nextStage() {
+        if (this.currentStage < 4) {
+            this.currentStage++;
+            this.updateUI();
+        } else if (this.currentStage === 4) {
+            this.generateProtocol();
+        }
+    }
+    
+    prevStage() {
+        if (this.currentStage > 1) {
+            this.currentStage--;
+            this.updateUI();
+        }
+    }
+    
+    showStage(stage) {
+        this.currentStage = stage;
+        this.updateUI();
+    }
+    
+    updateUI() {
+        // Hide all stages
+        document.querySelectorAll('.stage').forEach(stage => stage.classList.add('hidden'));
+        const protocolPage = document.getElementById('protocolPage');
+        if (protocolPage) protocolPage.classList.add('hidden');
+        
+        // Show current stage
+        const currentStageEl = document.getElementById(`stage${this.currentStage}`);
+        if (currentStageEl) {
+            currentStageEl.classList.remove('hidden');
+        }
+        
+        // Update progress
+        const progressFill = document.getElementById('progressFill');
+        if (progressFill) {
+            const progress = (this.currentStage / 4) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+        
+        // Update steps
+        document.querySelectorAll('.step').forEach((step, index) => {
+            step.classList.remove('active', 'completed');
+            if (index + 1 < this.currentStage) step.classList.add('completed');
+            else if (index + 1 === this.currentStage) step.classList.add('active');
+        });
+        
+        // Update header
+        const titles = ['Первичная оценка', 'Противопоказания', 'Прогностические шкалы', 'Временной анализ и решение'];
+        const currentStepText = document.getElementById('currentStepText');
+        const stepTitle = document.getElementById('stepTitle');
+        
+        if (currentStepText) currentStepText.textContent = this.currentStage;
+        if (stepTitle) stepTitle.textContent = titles[this.currentStage - 1];
+        
+        // Update navigation
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        if (prevBtn) prevBtn.disabled = this.currentStage === 1;
+        if (nextBtn) nextBtn.textContent = this.currentStage === 4 ? 'Генерировать протокол' : 'Далее';
+        
+        // Show navigation
+        const navigation = document.querySelector('.navigation');
+        if (navigation) navigation.style.display = 'flex';
+    }
+    
+    generateProtocol() {
+        const container = document.getElementById('protocolContent');
+        if (!container) return;
+        
+        const now = new Date();
+        const criteriaCount = this.getShockCriteriaCount();
+        
+        const protocol = `
+            <div class="protocol-title">
+                <h1>ПРОТОКОЛ КОНСУЛЬТАЦИИ</h1>
+                <h2>Поддержка принятия решений о ВА-ЭКМО при кардиогенном шоке</h2>
+            </div>
+            
+            <div class="protocol-section">
+                <h3>Данные пациента</h3>
+                <p><strong>ФИО:</strong> ${this.data.patient.name || 'Не указано'}</p>
+                <p><strong>Возраст:</strong> ${this.data.patient.age || 'Не указан'} лет</p>
+                <p><strong>Пол:</strong> ${this.data.patient.gender === 'male' ? 'Мужской' : this.data.patient.gender === 'female' ? 'Женский' : 'Не указан'}</p>
+                <p><strong>История болезни:</strong> ${this.data.patient.id || 'Не указана'}</p>
+                <p><strong>Дата консультации:</strong> ${now.toLocaleDateString('ru-RU')} ${now.toLocaleTimeString('ru-RU')}</p>
+            </div>
+            
+            <div class="protocol-section">
+                <h3>Клиническая картина</h3>
+                <p><strong>SCAI стратификация:</strong> ${this.data.scai ? `Стадия ${this.data.scai} (${this.appData.scai_stages[this.data.scai]?.name})` : 'Не определена'}</p>
+                <p><strong>Время начала шока:</strong> ${this.data.shockTime ? new Date(this.data.shockTime).toLocaleString('ru-RU') : 'Не указано'}</p>
+                ${this.data.shockTime ? `<p><strong>Длительность шока:</strong> ${this.getShockDuration()}</p>` : ''}
+                ${this.data.patient.height ? `<p><strong>Рост:</strong> ${this.data.patient.height} см</p>` : ''}
+                ${this.data.patient.weight ? `<p><strong>Вес:</strong> ${this.data.patient.weight} кг</p>` : ''}
+                ${this.data.perfusion.bsa > 0 ? `<p><strong>BSA:</strong> ${this.data.perfusion.bsa.toFixed(2)} м²</p>` : ''}
+            </div>
+            
+            <div class="protocol-section">
+                <h3>Гемодинамические критерии</h3>
+                <table class="protocol-table">
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>Значение</th>
+                            <th>Порог</th>
+                            <th>Выполнен</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Гипотензия</td>
+                            <td>-</td>
+                            <td>САД &lt;90 мм рт.ст. &gt;30 мин</td>
+                            <td>${this.data.diagnosis.hypotension ? 'Да' : 'Нет'}</td>
+                        </tr>
+                        <tr>
+                            <td>Признаки гипоперфузии</td>
+                            <td>-</td>
+                            <td>Олигурия, нарушение сознания, лактат &gt;2</td>
+                            <td>${this.data.diagnosis.hypoperfusion ? 'Да' : 'Нет'}</td>
+                        </tr>
+                        <tr>
+                            <td>Сердечный индекс</td>
+                            <td>-</td>
+                            <td>&lt;2.2 л/мин/м²</td>
+                            <td>${this.data.diagnosis.cardiacIndex ? 'Да' : 'Нет'}</td>
+                        </tr>
+                        <tr>
+                            <td>SvO2</td>
+                            <td>${this.data.additionalCriteria.svo2.value !== null ? this.data.additionalCriteria.svo2.value + '%' : 'Не измерено'}</td>
+                            <td>&lt;60%</td>
+                            <td>${this.data.additionalCriteria.svo2.checked ? 'Да' : 'Нет'}</td>
+                        </tr>
+                        <tr>
+                            <td>ΔpCO2</td>
+                            <td>${this.data.additionalCriteria.pco2Gap.value !== null ? this.data.additionalCriteria.pco2Gap.value + ' мм рт. ст.' : 'Не измерено'}</td>
+                            <td>&gt;6 мм рт. ст.</td>
+                            <td>${this.data.additionalCriteria.pco2Gap.checked ? 'Да' : 'Нет'}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Всего положительных критериев: ${criteriaCount} из 5</strong></p>
+                <p><strong>Оценка тяжести:</strong> ${this.getShockSeverityText(criteriaCount)}</p>
+            </div>
+            
+            ${this.data.perfusion.bsa > 0 ? `
+            <div class="protocol-section">
+                <h3>Параметры перфузии</h3>
+                <p><strong>Расчётная скорость перфузии:</strong> ${this.data.perfusion.flow.toFixed(1)} л/мин (${(this.data.perfusion.flow * 1000).toFixed(0)} мл/мин)</p>
+                <p><strong>Рекомендуемый размер венозной канюли:</strong> ${this.data.perfusion.venousCannula}</p>
+                <p><strong>Рекомендуемый размер артериальной канюли:</strong> ${this.data.perfusion.arterialCannula}</p>
+                <p><em>Окончательный выбор размера канюль после УЗИ-визуализации диаметра сосудов.</em></p>
+            </div>
+            ` : ''}
+            
+            <div class="protocol-section">
+                <h3>Прогностические шкалы</h3>
+                <table class="protocol-table">
+                    <thead>
+                        <tr>
+                            <th>Шкала</th>
+                            <th>Результат</th>
+                            <th>Интерпретация</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SAVE Score</td>
+                            <td>${this.data.scores.save} баллов</td>
+                            <td>${this.getSAVEInterpretation()}</td>
+                        </tr>
+                        <tr>
+                            <td>ENCOURAGE Score</td>
+                            <td>${this.data.scores.encourage} баллов</td>
+                            <td>${this.getENCOURAGEInterpretation()}</td>
+                        </tr>
+                        <tr>
+                            <td>CardShock Score</td>
+                            <td>${this.data.scores.cardshock} баллов</td>
+                            <td>${this.getCardShockInterpretation()}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="protocol-section">
+                <h3>Противопоказания</h3>
+                <p><strong>Абсолютные:</strong> ${this.getAbsoluteContraindicationsList()}</p>
+                <p><strong>Относительные:</strong> ${this.getRelativeContraindicationsList()}</p>
+                ${this.data.contraindications.relative.includes(5) ? `
+                <div class="lv-unloading-warning">
+                    <div class="warning-icon">⚠️</div>
+                    <div class="warning-content">
+                        <h4>Рекомендация по разгрузке левого желудочка</h4>
+                        <p>При наличии аортальной регургитации II степени и более рекомендуется разгрузка левого желудочка доступным в стационаре способом (IABP, Impella, хирургическая вентиляция ЛЖ) для предотвращения перерастяжения левого желудочка на фоне ВА-ЭКМО</p>
+                    </div>
+                </div>
+                ` : ''}
+                <p><strong>Стратегия выхода:</strong> ${this.getBridgeStrategyText()}</p>
+            </div>
+            
+            <div class="final-recommendation">
+                <h4>ФИНАЛЬНОЕ ЗАКЛЮЧЕНИЕ</h4>
+                <p><strong>${this.data.finalDecision || 'Решение не сформировано'}</strong></p>
+                <h4>Обоснование:</h4>
+                <p>${this.getDecisionRationale()}</p>
+            </div>
+            
+            <div class="protocol-section">
+                <h3>План дальнейшего ведения</h3>
+                <p>${this.getManagementPlan()}</p>
+            </div>
+            
+            <div class="protocol-section">
+                <h3>Врач</h3>
+                <p>Подпись: _____________________ Дата: ${now.toLocaleDateString('ru-RU')}</p>
+            </div>
+        `;
+        
+        container.innerHTML = protocol;
+        
+        // Hide stages and navigation, show protocol
+        document.querySelectorAll('.stage').forEach(stage => stage.classList.add('hidden'));
+        const navigation = document.querySelector('.navigation');
+        if (navigation) navigation.style.display = 'none';
+        
+        const protocolPage = document.getElementById('protocolPage');
+        if (protocolPage) protocolPage.classList.remove('hidden');
+    }
+    
+    getAbsoluteContraindicationsList() {
+        if (this.data.contraindications.absolute.length === 0) return 'Не выявлены';
+        return this.data.contraindications.absolute
+            .map(index => this.appData.absolute_contraindications[index])
+            .join('; ');
+    }
+    
+    getRelativeContraindicationsList() {
+        if (this.data.contraindications.relative.length === 0) return 'Не выявлены';
+        return this.data.contraindications.relative
+            .map(index => this.appData.relative_contraindications[index])
+            .join('; ');
+    }
+    
+    getShockSeverityText(count) {
+        if (count === 0) return 'Критерии кардиогенного шока не выполнены';
+        if (count === 1) return 'Легкий шок';
+        if (count === 2) return 'Тяжелый шок - сильное показание к ЭКМО';
+        if (count >= 3) return 'Критический шок - абсолютное показание к ЭКМО';
+        return 'Не определена';
+    }
+    
+    getShockDuration() {
+        if (!this.data.shockTime) return 'Не определена';
+        const hours = (new Date() - new Date(this.data.shockTime)) / (1000 * 60 * 60);
+        return `${Math.round(hours)} часов`;
+    }
+    
+    getSAVEInterpretation() {
+        const score = this.data.scores.save;
+        if (score >= 5) return 'Высокая вероятность выживания';
+        if (score >= 0) return 'Умеренная вероятность выживания';
+        if (score >= -5) return 'Низкая вероятность выживания';
+        return 'Очень низкая вероятность выживания';
+    }
+    
+    getENCOURAGEInterpretation() {
+        const score = this.data.scores.encourage;
+        if (score <= 7) return 'Низкий риск госпитальной смертности';
+        if (score <= 14) return 'Умеренный риск госпитальной смертности';
+        return 'Высокий риск госпитальной смертности';
+    }
+    
+    getCardShockInterpretation() {
+        const score = this.data.scores.cardshock;
+        if (score <= 2) return 'Низкий риск госпитальной смертности';
+        if (score <= 4) return 'Умеренный риск госпитальной смертности';
+        return 'Высокий риск госпитальной смертности';
+    }
+    
+    getBridgeStrategyText() {
+        const strategies = {
+            'recovery': 'Bridge to Recovery - Восстановление функции миокарда',
+            'decision': 'Bridge to Decision - Время для дообследования',
+            'bridge': 'Bridge to Bridge - Переход на долгосрочную поддержку',
+            'transplant': 'Bridge to Transplant - Трансплантация сердца'
+        };
+        return strategies[this.data.bridgeStrategy] || 'Не выбрана';
+    }
+    
+    getDecisionRationale() {
+        const hasAbsolute = this.data.contraindications.absolute.length > 0;
+        const scaiIndication = this.appData.scai_stages[this.data.scai]?.ecmo_indication;
+        const timeStatus = this.getTimeStatus();
+        const scoresStatus = this.getScoresStatus();
+        const criteriaCount = this.getShockCriteriaCount();
+        const hasAorticRegurg = this.data.contraindications.relative.includes(5);
+        
+        let rationale = [];
+        
+        if (hasAbsolute) {
+            rationale.push('Имеются абсолютные противопоказания к ЭКМО');
+        }
+        
+        rationale.push(`Положительных критериев кардиогенного шока: ${criteriaCount} из 5`);
+        
+        if (this.data.additionalCriteria.svo2.checked) {
+            rationale.push(`SvO2 = ${this.data.additionalCriteria.svo2.value}% (менее 60% указывает на тканевую гипоксию)`);
+        }
+        
+        if (this.data.additionalCriteria.pco2Gap.checked) {
+            rationale.push(`ΔpCO2 = ${this.data.additionalCriteria.pco2Gap.value} мм рт. ст. (более 6 указывает на низкий сердечный выброс)`);
+        }
+        
+        if (this.data.scai) {
+            rationale.push(`SCAI стадия ${this.data.scai} ${scaiIndication ? 'показывает' : 'не показывает'} необходимость ЭКМО поддержки`);
+        }
+        
+        if (hasAorticRegurg) {
+            rationale.push('Аортальная регургитация II ст. и более требует обязательной разгрузки левого желудочка');
+        }
+        
+        if (timeStatus === 'optimal') {
+            rationale.push('Оптимальное время от начала шока');
+        } else if (timeStatus === 'critical') {
+            rationale.push('Критическое время от начала шока снижает эффективность ЭКМО');
+        }
+        
+        if (scoresStatus === 'low') {
+            rationale.push('Прогностические шкалы показывают благоприятный прогноз');
+        } else if (scoresStatus === 'high') {
+            rationale.push('Прогностические шкалы показывают неблагоприятный прогноз');
+        }
+        
+        if (this.data.perfusion.bsa > 0) {
+            rationale.push(`Рассчитанная скорость перфузии: ${this.data.perfusion.flow.toFixed(1)} л/мин`);
+        }
+        
+        return rationale.join('. ') + '.';
+    }
+    
+    getManagementPlan() {
+        const decision = this.data.finalDecision;
+        const hasAorticRegurg = this.data.contraindications.relative.includes(5);
+        
+        if (decision && decision.includes('РЕКОМЕНДОВАНА')) {
+            let plan = 'Рекомендуется срочная установка ВА-ЭКМО с мониторингом гемодинамики, функции органов и неврологического статуса.';
+            
+            if (hasAorticRegurg) {
+                plan += ' ОБЯЗАТЕЛЬНА разгрузка левого желудочка доступным в стационаре способом (IABP, Impella, хирургическая вентиляция ЛЖ).';
+            }
+            
+            if (this.data.perfusion.venousCannula && this.data.perfusion.arterialCannula) {
+                plan += ` Рекомендуемые размеры канюль: венозная ${this.data.perfusion.venousCannula}, артериальная ${this.data.perfusion.arterialCannula}. Окончательный выбор размера канюль после УЗИ-визуализации диаметра сосудов.`;
+            }
+            plan += ' Регулярная оценка возможности отлучения от поддержки.';
+            return plan;
+        } else if (decision && decision.includes('НЕ РЕКОМЕНДОВАНА')) {
+            return 'Продолжение консервативной терапии кардиогенного шока. Рассмотрение альтернативных методов поддержки кровообращения. Паллиативная помощь при необходимости.';
+        } else {
+            let plan = 'Требуется мультидисциплинарное обсуждение случая. Возможна кратковременная ЭКМО поддержка с регулярной переоценкой показаний и эффективности.';
+            if (hasAorticRegurg) {
+                plan += ' При установке ЭКМО обязательна разгрузка левого желудочка.';
+            }
+            return plan;
+        }
+    }
+    
+    exportData() {
+        const dataToExport = {
+            timestamp: new Date().toISOString(),
+            patient: this.data.patient,
+            perfusion: this.data.perfusion,
+            assessment: {
+                scai: this.data.scai,
+                shockTime: this.data.shockTime,
+                contraindications: this.data.contraindications,
+                scores: this.data.scores,
+                finalDecision: this.data.finalDecision,
+                additionalCriteria: this.data.additionalCriteria,
+                criteriaCount: this.getShockCriteriaCount()
+            }
+        };
+        
+        const dataStr = JSON.stringify(dataToExport, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `ecmo-decision-${new Date().toISOString().split('T')[0]}.json`;
+        link.click();
+        
+        URL.revokeObjectURL(url);
+    }
+    
+    saveData() {
+        // Collect all form data
+        this.data.patient = {
+            name: document.getElementById('patientName')?.value || '',
+            age: document.getElementById('patientAge')?.value || '',
+            gender: document.getElementById('patientGender')?.value || '',
+            id: document.getElementById('patientId')?.value || '',
+            height: parseFloat(document.getElementById('patientHeight')?.value || 0) || null,
+            weight: parseFloat(document.getElementById('patientWeight')?.value || 0) || null
+        };
+        
+        this.data.diagnosis = {
+            hypotension: document.getElementById('hypotension')?.checked || false,
+            hypoperfusion: document.getElementById('hypoperfusion')?.checked || false,
+            cardiacIndex: document.getElementById('cardiacIndex')?.checked || false
+        };
+        
+        // Save additional criteria
+        this.data.additionalCriteria = {
+            svo2: {
+                checked: document.getElementById('svo2Checkbox')?.checked || false,
+                value: parseFloat(document.getElementById('svo2Value')?.value) || null
+            },
+            pco2Gap: {
+                checked: document.getElementById('pco2GapCheckbox')?.checked || false,
+                value: parseFloat(document.getElementById('pco2GapValue')?.value) || null
+            }
+        };
+        
+        this.data.causes = {
+            ami: document.getElementById('ami')?.checked || false,
+            myocarditis: document.getElementById('myocarditis')?.checked || false,
+            mechanical: document.getElementById('mechanical')?.checked || false,
+            intoxication: document.getElementById('intoxication')?.checked || false
+        };
+        
+        this.data.organDysfunction = {
+            renal: document.getElementById('renalDysfunction')?.checked || false,
+            hepatic: document.getElementById('hepaticDysfunction')?.checked || false,
+            neurologic: document.getElementById('neurologicDysfunction')?.checked || false,
+            respiratory: document.getElementById('respiratoryDysfunction')?.checked || false
+        };
+        
+        try {
+            localStorage.setItem('ecmoDecisionData', JSON.stringify(this.data));
+            this.showAutoSaveIndicator();
+        } catch (e) {
+            console.warn('Could not save to localStorage:', e);
+        }
+    }
+    
+    loadData() {
+        try {
+            const saved = localStorage.getItem('ecmoDecisionData');
+            if (saved) {
+                this.data = { ...this.data, ...JSON.parse(saved) };
+                this.restoreFormData();
+            }
+        } catch (e) {
+            console.warn('Could not load from localStorage:', e);
+        }
+    }
+    
+    restoreFormData() {
+        // Restore patient data
+        if (this.data.patient) {
+            Object.keys(this.data.patient).forEach(key => {
+                const fieldMap = {
+                    name: 'patientName',
+                    age: 'patientAge',
+                    gender: 'patientGender',
+                    id: 'patientId',
+                    height: 'patientHeight',
+                    weight: 'patientWeight'
+                };
+                
+                const element = document.getElementById(fieldMap[key]);
+                if (element && this.data.patient[key]) {
+                    element.value = this.data.patient[key];
+                }
+            });
+            
+            // Update perfusion calculations if height and weight are available
+            if (this.data.patient.height || this.data.patient.weight) {
+                setTimeout(() => this.updatePerfusionCalculations(), 100);
+            }
+        }
+        
+        // Restore checkboxes
+        if (this.data.diagnosis) {
+            Object.keys(this.data.diagnosis).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) element.checked = this.data.diagnosis[key];
+            });
+        }
+        
+        // Restore additional criteria
+        if (this.data.additionalCriteria) {
+            // SvO2
+            const svo2Checkbox = document.getElementById('svo2Checkbox');
+            const svo2Value = document.getElementById('svo2Value');
+            if (svo2Checkbox) svo2Checkbox.checked = this.data.additionalCriteria.svo2.checked;
+            if (svo2Value && this.data.additionalCriteria.svo2.value !== null) {
+                svo2Value.value = this.data.additionalCriteria.svo2.value;
+            }
+            
+            // pCO2 Gap
+            const pco2GapCheckbox = document.getElementById('pco2GapCheckbox');
+            const pco2GapValue = document.getElementById('pco2GapValue');
+            if (pco2GapCheckbox) pco2GapCheckbox.checked = this.data.additionalCriteria.pco2Gap.checked;
+            if (pco2GapValue && this.data.additionalCriteria.pco2Gap.value !== null) {
+                pco2GapValue.value = this.data.additionalCriteria.pco2Gap.value;
+            }
+        }
+        
+        // Restore SCAI selection
+        if (this.data.scai) {
+            this.selectSCAI(this.data.scai);
+        }
+        
+        // Restore other form data
+        const shockTimeEl = document.getElementById('shockTime');
+        if (shockTimeEl && this.data.shockTime) {
+            shockTimeEl.value = this.data.shockTime;
+        }
+        
+        // Update shock criteria count
+        setTimeout(() => this.updateShockCriteriaCount(), 200);
+    }
+    
+    setupAutoSave() {
+        setInterval(() => {
+            this.saveData();
+        }, 30000); // Auto-save every 30 seconds
+    }
+    
+    showAutoSaveIndicator() {
+        const indicator = document.getElementById('autosaveIndicator');
+        if (indicator) {
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+        }
+    }
+}
+
+// Initialize the application when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new ECMODecisionApp();
+});
+
+// Service Worker registration for PWA functionality
+if ('serviceWorker' in navigator) {
+    const swCode = `
+        const CACHE_NAME = 'ecmo-decision-v1';
+        const urlsToCache = [
+            '/',
+            '/index.html',
+            '/style.css',
+            '/app.js'
+        ];
+
+        self.addEventListener('install', event => {
+            event.waitUntil(
+                caches.open(CACHE_NAME)
+                    .then(cache => cache.addAll(urlsToCache))
+            );
+        });
+
+        self.addEventListener('fetch', event => {
+            event.respondWith(
+                caches.match(event.request)
+                    .then(response => response || fetch(event.request))
+            );
+        });
+    `;
+    
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    
+    navigator.serviceWorker.register(swUrl)
+        .then(registration => console.log('SW registered'))
+        .catch(error => console.log('SW registration failed'));
+}
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function(registration) {
+      console.log('Service Worker зарегистрирован:', registration.scope);
+    }).catch(function(error) {
+      console.log('Ошибка при регистрации Service Worker:', error);
+    });
+  }
+</script>
+</body>
+</html>
